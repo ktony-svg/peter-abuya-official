@@ -369,6 +369,33 @@
     .nav-links .hide-mobile { display: none; }
     .book-showcase { flex-direction: column; align-items: center; text-align: center; }
   }
+
+  /* ── BUY FLOAT BUTTON ── */
+  .buy-float-wrap { position: relative; display: inline-block; }
+  .buy-main-btn { position: relative; z-index: 2; }
+  .buy-dropdown {
+    position: absolute; top: calc(100% + 8px); left: 0;
+    background: #111; border: 1px solid rgba(201,168,76,0.4);
+    min-width: 240px; z-index: 100;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    opacity: 0; transform: translateY(-8px); pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  html[data-theme="light"] .buy-dropdown { background: #f0ece3; border-color: rgba(154,122,46,0.4); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+  .buy-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .buy-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; text-decoration: none; color: var(--text-primary);
+    transition: background 0.2s; border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .buy-option:last-child { border-bottom: none; }
+  .buy-option:hover { background: rgba(201,168,76,0.08); }
+  .buy-option-icon { font-size: 20px; flex-shrink: 0; }
+  .buy-option-label { display: block; font-size: 13px; font-family: -apple-system, sans-serif; font-weight: 500; color: var(--text-primary); }
+  .buy-option-sub { display: block; font-size: 10px; letter-spacing: 1px; color: var(--gold); font-family: -apple-system, sans-serif; margin-top: 2px; }
+  .buy-arrow { margin-left: auto; color: var(--gold); font-size: 14px; transition: transform 0.2s; }
+  .buy-option:hover .buy-arrow { transform: translateX(3px); }
+
 </style>
 </head>
 <body>
@@ -529,6 +556,60 @@
         <div class="service-desc">Engaging and memorable hosting for all social occasions.</div>
       </div>
     </div>
+    <div class="services-divider fade-in"><span>ADR Services</span></div>
+    <div class="services-grid">
+      <div class="service-card fade-in stagger-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="service-cat">ADR</div>
+        <div class="service-name">Arbitration</div>
+        <div class="service-desc">Neutral, binding arbitration for commercial and institutional disputes as an efficient alternative to litigation.</div>
+      </div>
+      <div class="service-card fade-in stagger-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="service-cat">ADR</div>
+        <div class="service-name">Conciliation &amp; Facilitation</div>
+        <div class="service-desc">Structured facilitation to guide parties toward mutually acceptable resolutions outside the courtroom.</div>
+      </div>
+      <div class="service-card fade-in stagger-3">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="service-cat">ADR</div>
+        <div class="service-name">ADR Training &amp; Consultancy</div>
+        <div class="service-desc">Capacity building for organisations and professionals seeking to embed ADR into their dispute management frameworks.</div>
+      </div>
+      <div class="service-card fade-in stagger-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <div class="service-cat">ADR</div>
+        <div class="service-name">Institutional ADR Development</div>
+        <div class="service-desc">Strategic advisory for institutions looking to establish or grow internal alternative dispute resolution programmes.</div>
+      </div>
+    </div>
+    <div class="services-divider fade-in"><span>Content Writing</span></div>
+    <div class="services-grid">
+      <div class="service-card fade-in stagger-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+        <div class="service-cat">Content Writing</div>
+        <div class="service-name">Legal &amp; ADR Articles</div>
+        <div class="service-desc">Authoritative articles, opinion pieces, and thought leadership content for legal and governance publications.</div>
+      </div>
+      <div class="service-card fade-in stagger-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="service-cat">Content Writing</div>
+        <div class="service-name">Policy &amp; Governance Papers</div>
+        <div class="service-desc">Research-backed policy briefs, white papers, and governance reports for institutions and organisations.</div>
+      </div>
+      <div class="service-card fade-in stagger-3">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div class="service-cat">Content Writing</div>
+        <div class="service-name">Speeches &amp; Keynote Scripts</div>
+        <div class="service-desc">Professionally crafted speeches, keynote addresses, and presentation scripts for corporate and public events.</div>
+      </div>
+      <div class="service-card fade-in stagger-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="service-cat">Content Writing</div>
+        <div class="service-name">Books &amp; Long-form Content</div>
+        <div class="service-desc">Ghostwriting, editing, and developmental writing for books, manuals, and comprehensive professional guides.</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -549,7 +630,27 @@
         <div class="book-type">ADR &nbsp;·&nbsp; Entrepreneurship &nbsp;·&nbsp; Professional Practice</div>
         <h3>The Mediation Entrepreneurship Playbook</h3>
         <p>A practical guide to building and scaling a mediation practice. Drawing on deep expertise in governance and dispute resolution, this work charts the path for the next generation of mediation entrepreneurs across emerging markets — covering everything from client acquisition to institutional positioning.</p>
-        <a class="btn-gold" href="https://nuriakenya.com/product/the-mediation-entrepreneurship-playbook/" target="_blank">Buy Now &rarr;</a>
+        <div class="buy-float-wrap">
+          <button class="btn-gold buy-main-btn" onclick="toggleBuyMenu(event)">Buy Now &nbsp;&#9660;</button>
+          <div class="buy-dropdown" id="buyDropdown">
+            <a class="buy-option" href="https://nuriakenya.com/product/the-mediation-entrepreneurship-playbook/" target="_blank">
+              <span class="buy-option-icon">&#127472;&#127466;</span>
+              <span>
+                <span class="buy-option-label">Nuria Kenya</span>
+                <span class="buy-option-sub">Local delivery &middot; Kenya</span>
+              </span>
+              <span class="buy-arrow">&#8594;</span>
+            </a>
+            <a class="buy-option" href="https://www.amazon.com/dp/B0GX31XGGD/" target="_blank">
+              <span class="buy-option-icon">&#128230;</span>
+              <span>
+                <span class="buy-option-label">Amazon</span>
+                <span class="buy-option-sub">Worldwide shipping</span>
+              </span>
+              <span class="buy-arrow">&#8594;</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -602,14 +703,14 @@
           <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.27 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.18 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
           <div>
             <div class="contact-item-label">Phone</div>
-            <div class="contact-item-value">+254 700 000 000</div>
+            <div class="contact-item-value">+254 722 442 091</div>
           </div>
         </div>
         <div class="contact-item">
           <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
           <div>
             <div class="contact-item-label">Email</div>
-            <div class="contact-item-value">peter@peterabuya.com</div>
+            <div class="contact-item-value">peterabuya11@gmail.com</div>
           </div>
         </div>
         <div class="contact-item">
@@ -619,7 +720,7 @@
             <div class="contact-item-value">Nairobi, Kenya</div>
           </div>
         </div>
-        <a class="wa-btn" href="https://wa.me/254700000000" target="_blank">
+        <a class="wa-btn" href="https://wa.me/254722442091" target="_blank">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Chat on WhatsApp
         </a>
@@ -646,6 +747,7 @@
     <a href="#publications">Publications</a>
     <a href="#contact">Contact</a>
     <a href="https://www.linkedin.com/in/peterabuya" target="_blank">LinkedIn</a>
+    <a href="https://www.facebook.com/share/1GzfrYHwFi/?mibextid=wwXIfr" target="_blank">Facebook</a>
   </div>
   <div class="footer-copy">&copy; 2025 Peter Abuya. All rights reserved. &nbsp;·&nbsp; Nairobi, Kenya</div>
 </footer>
@@ -674,6 +776,17 @@
     const nav = document.querySelector('nav');
     nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(201,168,76,0.35)' : 'rgba(201,168,76,0.2)';
   });
+
+  // ── BUY DROPDOWN ──
+  function toggleBuyMenu(e) {
+    e.stopPropagation();
+    const dd = document.getElementById('buyDropdown');
+    dd.classList.toggle('open');
+  }
+  document.addEventListener('click', () => {
+    document.getElementById('buyDropdown').classList.remove('open');
+  });
+
 </script>
 
 </body>
