@@ -242,9 +242,10 @@
 
   /* ── SERVICES ── */
   .services { background: var(--bg-primary); transition: background 0.5s; }
-  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--border-gold); border: 1px solid var(--border-gold); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--border-gold); border-left: 1px solid var(--border-gold); }
   .service-card {
     background: var(--bg-primary); padding: 2rem 1.75rem;
+    border-right: 1px solid var(--border-gold); border-bottom: 1px solid var(--border-gold);
     transition: background 0.3s ease;
     cursor: default; position: relative; overflow: hidden;
   }
@@ -653,6 +654,39 @@
         </div>
       </div>
     </div>
+
+    <div class="book-showcase" style="margin-top: 2rem;">
+      <div class="book-cover-real">
+        <div class="book-spine-line"></div>
+        <img src="strategic-pa-cover.png" alt="The Strategic Personal Assistant">
+      </div>
+      <div class="book-info">
+        <div class="book-type">Executive Support &nbsp;&middot;&nbsp; Leadership &nbsp;&middot;&nbsp; Professional Development</div>
+        <h3>The Strategic Personal Assistant</h3>
+        <p>The complete playbook for transforming executive support into leadership power. Discover how to organize, anticipate, and elevate your role to become a trusted, prepared, and indispensable partner in executive leadership.</p>
+        <div class="buy-float-wrap">
+          <button class="btn-gold buy-main-btn" onclick="toggleBuyMenu(event)">Buy Now &nbsp;&#9660;</button>
+          <div class="buy-dropdown">
+            <a class="buy-option" href="https://nuriakenya.com/product/the-strategic-personal-assistant/?_amc-currency=KES" target="_blank">
+              <span class="buy-option-icon">&#127472;&#127466;</span>
+              <span>
+                <span class="buy-option-label">Nuria Kenya</span>
+                <span class="buy-option-sub">Local delivery &middot; Kenya</span>
+              </span>
+              <span class="buy-arrow">&#8594;</span>
+            </a>
+            <a class="buy-option" href="https://www.amazon.com/dp/B0GX369QMV/" target="_blank">
+              <span class="buy-option-icon">&#128230;</span>
+              <span>
+                <span class="buy-option-label">Amazon</span>
+                <span class="buy-option-sub">Worldwide shipping</span>
+              </span>
+              <span class="buy-arrow">&#8594;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -780,11 +814,16 @@
   // ── BUY DROPDOWN ──
   function toggleBuyMenu(e) {
     e.stopPropagation();
-    const dd = document.getElementById('buyDropdown');
-    dd.classList.toggle('open');
+    document.querySelectorAll('.buy-dropdown').forEach(el => {
+      if (el !== e.currentTarget.nextElementSibling) {
+        el.classList.remove('open');
+      }
+    });
+    const dd = e.currentTarget.nextElementSibling;
+    if (dd) dd.classList.toggle('open');
   }
   document.addEventListener('click', () => {
-    document.getElementById('buyDropdown').classList.remove('open');
+    document.querySelectorAll('.buy-dropdown').forEach(el => el.classList.remove('open'));
   });
 
 </script>
