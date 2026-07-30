@@ -307,6 +307,36 @@
   .why-title { font-size: 14px; color: var(--gold); letter-spacing: 0.5px; margin-bottom: 0.75rem; font-family: -apple-system, sans-serif; font-weight: 500; }
   .why-desc { font-size: 12px; color: var(--text-muted); line-height: 1.75; font-family: -apple-system, sans-serif; transition: color 0.5s; }
 
+  /* ── FAQ ── */
+  .faq { background: var(--bg-primary); transition: background 0.5s; }
+  .faq-list { display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item {
+    border: 1px solid var(--border-gold);
+    background: var(--bg-tertiary);
+    transition: border-color 0.3s, background 0.5s;
+    overflow: hidden;
+  }
+  .faq-item:hover { border-color: rgba(201,168,76,0.4); }
+  .faq-question {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem; cursor: pointer;
+    font-size: 14px; color: var(--text-primary); font-family: -apple-system, sans-serif; font-weight: 500;
+  }
+  .faq-icon {
+    font-size: 18px; color: var(--gold); transition: transform 0.3s ease;
+  }
+  .faq-answer {
+    padding: 0 1.25rem; max-height: 0; opacity: 0;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6; font-family: -apple-system, sans-serif;
+    transition: all 0.3s ease; overflow: hidden;
+  }
+  .faq-item.active .faq-answer {
+    padding: 0 1.25rem 1.25rem; max-height: 500px; opacity: 1;
+  }
+  .faq-item.active .faq-icon {
+    transform: rotate(45deg);
+  }
+
   /* ── CONTACT ── */
   .contact { background: var(--bg-secondary); transition: background 0.5s; }
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
@@ -475,8 +505,8 @@
             <div class="stat-lbl">Cases Resolved</div>
           </div>
           <div class="stat-item fade-in stagger-3">
-            <div class="stat-num">1</div>
-            <div class="stat-lbl">Published Work</div>
+            <div class="stat-num">2</div>
+            <div class="stat-lbl">Published Works</div>
           </div>
         </div>
       </div>
@@ -718,6 +748,58 @@
         <div class="why-num">04</div>
         <div class="why-title">Trusted Dispute Resolution</div>
         <div class="why-desc">Hundreds of resolved disputes across commercial, family, and institutional contexts with measurable outcomes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-label">Learn More</div>
+      <h2 class="section-title">Frequently Asked Questions (FAQs)</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="faq-list fade-in stagger-1">
+      <div class="faq-item" onclick="this.classList.toggle('active')">
+        <div class="faq-question">What is mediation and how does it differ from court?<span class="faq-icon">+</span></div>
+        <div class="faq-answer">Mediation is a voluntary and confidential process where an impartial third party helps participants resolve disputes through guided dialogue. Unlike litigation, a mediator does not impose decisions; instead, you actively shape and design an agreement that fits your unique situation.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('active')">
+        <div class="faq-question">What are the main benefits of choosing mediation?<span class="faq-icon">+</span></div>
+        <div class="faq-answer">Mediation saves time and costs, reduces stress, preserves crucial relationships, and allows for flexible, practical solutions that traditional court proceedings cannot easily provide.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('active')">
+        <div class="faq-question">How does the mediation process work?<span class="faq-icon">+</span></div>
+        <div class="faq-answer">
+          <p>The process follows six structured stages:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><strong>Initial Consultation:</strong> Assessing if mediation is the right fit.</li>
+            <li><strong>Preparation:</strong> Setting expectations and understanding key issues.</li>
+            <li><strong>Opening Session:</strong> Sharing perspectives in a calm, structured environment.</li>
+            <li><strong>Exploration:</strong> Uncovering the core needs and interests behind the conflict.</li>
+            <li><strong>Generating Options:</strong> Brainstorming practical solutions for the future.</li>
+            <li><strong>Agreement:</strong> Documenting the shared decisions made by both parties.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('active')">
+        <div class="faq-question">What principles guide your mediation practice?<span class="faq-icon">+</span></div>
+        <div class="faq-answer">My approach focuses on listening before analyzing, prioritizing underlying interests over rigid positions, respecting every participant, preserving dignity, and building realistic agreements that both sides can honor.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('active')">
+        <div class="faq-question">What types of disputes do you mediate?<span class="faq-icon">+</span></div>
+        <div class="faq-answer">
+          <p>I facilitate resolutions across a wide range of matters, including:</p>
+          <ul style="margin-left: 1.5rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><strong>Family:</strong> Separation, succession, caregiving, and sensitive family dynamics.</li>
+            <li><strong>Land & Property:</strong> Boundary, inheritance, ownership, and land-use disputes.</li>
+            <li><strong>Commercial & Business:</strong> Governance, partnership disagreements, contracts, and strategic conflicts.</li>
+            <li><strong>Workplace & Employment:</strong> Disciplinary issues, team dynamics, and institutional friction.</li>
+            <li><strong>Community & Organizations:</strong> Community associations, faith-based organizations, and shared challenges.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
